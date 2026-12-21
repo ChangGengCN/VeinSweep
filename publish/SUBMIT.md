@@ -1,6 +1,6 @@
 # 把 VeinSweep 上架 Horizon 官方注册表
 
-本文按 **Nightly 2026-12-13 最新构建（`7ec3f5b46c2cd06bff377e8080bffef3e7edff19`）对应的文档**核对：
+本文按 **Nightly 2026-12-20 最新构建（`c666da0ce8ba97d5542e9d321d40f9df10455e29`）对应的文档**核对：
 `docs/modding/src/how-to/publish.md`、`docs/modding/src/reference/registry-index.md`、
 `horizon-rust/horizon-mods` 的 `README.md` 与 `MOD-POLICY.md`。
 
@@ -23,8 +23,9 @@
 - 本项目 0.6.2 已发布（PR #1563）；0.6.3（Nightly 2026-11-21）与 0.6.4
   （Nightly 2026-11-22，`2b77287`）均已重新编译、打包、跑官方检查器并在生存模式实测。
   0.6.5 移除「掉落直接入包」设置并适配构建 `f1bb66f`；0.6.6 适配构建
-  `11cd443`（Nightly 2026-12-06），mixins 未变；0.6.7 适配最新构建
-  `7ec3f5b`（Nightly 2026-12-13），mixins 仍未变，走新的 PR 更新条目。
+  `11cd443`（Nightly 2026-12-06），mixins 未变；0.6.7 适配构建
+  `7ec3f5b`（Nightly 2026-12-13）；0.6.8 适配构建
+  `c666da0`（Nightly 2026-12-20），mixins 仍未变，走新的 PR 更新条目。
 
 ---
 
@@ -42,7 +43,7 @@
    - `mods/veinsweep.toml`（项目页 + 新 `[[versions]]` 记录）
    - `icons/veinsweep.png`（首次提交时）
 3. PR 描述里给出文件的 release 下载地址：
-   `https://github.com/ChangGengCN/VeinSweep/releases/download/v0.6.7/veinsweep-0.6.7.hmod`
+   `https://github.com/ChangGengCN/VeinSweep/releases/download/v0.6.8/veinsweep-0.6.8.hmod`
 4. `stage` 工作流下载该文件，核对文件名与 SHA-256 是新记录，运行检查器，
    把文件放进 `staging` 预发布（每次最多 3 个文件、每个 ≤64 MiB）。
 5. `check` 工作流对比条目与 main、校验包结构、哈希与签名，并构建候选索引。
@@ -69,12 +70,12 @@
 | `tags` | ≤10 个、小写 | 4 个，均小写 ✔ |
 | `key` / `signature` | 可选；填了 `key` 则每个版本必须带签名 | 未签名（允许）；若要签名见第 6 节 |
 | `screenshots` | 可选，≤8 张，PNG/JPEG | 无（可选，不阻塞） |
-| `[[versions]]` | `version`、`published`、`game`、`file`、`sha256`、`changelog`；新记录在最上面 | 0.6.7、0.6.6、0.6.5、0.6.4、0.6.3、0.6.2 ✔ |
-| 文件 | 扩展名匹配 kind；≤64 MiB；名字与条目一致 | `veinsweep-0.6.7.hmod`，40,145 字节 ✔ |
+| `[[versions]]` | `version`、`published`、`game`、`file`、`sha256`、`changelog`；新记录在最上面 | 0.6.8、0.6.7、0.6.6、0.6.5、0.6.4、0.6.3、0.6.2 ✔ |
+| 文件 | 扩展名匹配 kind；≤64 MiB；名字与条目一致 | `veinsweep-0.6.8.hmod`，40,147 字节 ✔ |
 | 源码公开仓库 | 必须有，许可证允许分发；reviewer 要读 | 已推送，公开可读 ✔ |
-| GitHub Release 附件 | 文件名必须与条目给出的名字一致 | `v0.6.7`（新 Release） |
-| `cargo horizon-mod check` | 提交前自行跑一遍（CI 也会跑） | 0.6.6 已用官方检查器通过；0.6.7 由 PR 的 `stage`/`check` 工作流校验 |
-| 构建证明 | 原生 mod 固定到确切构建；reviewer 会看 | `native-build` 已产出 `native-7ec3f5b-8d90fc0cccf4`，可复现 |
+| GitHub Release 附件 | 文件名必须与条目给出的名字一致 | `v0.6.8`（新 Release） |
+| `cargo horizon-mod check` | 提交前自行跑一遍（CI 也会跑） | 0.6.6 已用官方检查器通过；0.6.7、0.6.8 由 PR 的 `stage`/`check` 工作流校验 |
+| 构建证明 | 原生 mod 固定到确切构建；reviewer 会看 | `native-build` 已产出 `native-c666da0-352f0f9f8952`，可复现 |
 
 ---
 
@@ -84,7 +85,7 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `publish/veinsweep-0.6.7.hmod` | 要发布的分发包 |
+| `publish/veinsweep-0.6.8.hmod` | 要发布的分发包 |
 | `publish/registry/mods/veinsweep.toml` | 注册表条目草稿 |
 | `publish/registry/icons/veinsweep.png` | 正方形图标（512×512） |
 | `publish/pack.py` | 重新打包与结构校验（`python publish/pack.py`） |
@@ -102,12 +103,12 @@
 只能由你完成的事项（后续版本）：
 
 - **GitHub Release**：每个新版本都要建新 Release 并上传新包，文件名不要改；
-  已发布的附件不可替换；0.6.7 使用新的 `v0.6.7` Release。
+  已发布的附件不可替换；0.6.8 使用新的 `v0.6.8` Release。
 - **向 `horizon-rust/horizon-mods` 更新 PR**：更新条目后再提/追加提交。
 - **（可选）签名**：决定是否生成 minisign 密钥并固定公钥。
 
 已完成、无需再处理：公开源码仓库、许可证、`authors` / `owners` / `owner_ids`、
-`source`、Release `v0.6.4`、PR #1563（已合并）。0.6.5、0.6.6 与 0.6.7 的更新 PR 分别提交。
+`source`、Release `v0.6.4`、PR #1563（已合并）。0.6.5、0.6.6、0.6.7 与 0.6.8 的更新 PR 分别提交。
 
 ---
 
@@ -120,32 +121,32 @@
    - `mod/horizon-mod.toml`、`mod/Cargo.toml`、`mod/src/`、`mod/assets/`
    - `LICENSE`（MIT，2026，署名 ChangGengCN）
    - `README.md`、`README.zh-CN.md`、`AGENTS.md`、`publish/`（便于 reviewer 对照）
-3. 确认仓库里的源码与 `publish/veinsweep-0.6.7.hmod` 内的源码一致。
+3. 确认仓库里的源码与 `publish/veinsweep-0.6.8.hmod` 内的源码一致。
 
 ### 4.2 建 Release
 
-1. 在源码仓库新建 release，tag 任意（如 `v0.6.7`）。
-2. 上传 `publish/veinsweep-0.6.7.hmod`，文件名保持 `veinsweep-0.6.7.hmod`。
+1. 在源码仓库新建 release，tag 任意（如 `v0.6.8`）。
+2. 上传 `publish/veinsweep-0.6.8.hmod`，文件名保持 `veinsweep-0.6.8.hmod`。
 3. 记录下载地址：
-   `https://github.com/ChangGengCN/VeinSweep/releases/download/v0.6.7/veinsweep-0.6.7.hmod`。
+   `https://github.com/ChangGengCN/VeinSweep/releases/download/v0.6.8/veinsweep-0.6.8.hmod`。
 
 ### 4.3 填条目
 
 1. 核对 `publish/registry/mods/veinsweep.toml` 里的 `authors` / `owners` / `owner_ids` /
    `source` 已是真实值（见第 3 节）。
-2. 核对 `sha256` 与 `publish/veinsweep-0.6.7.hmod` 一致：
-   `sha256sum publish/veinsweep-0.6.7.hmod`（Windows：`Get-FileHash -Algorithm SHA256 ...`）。
+2. 核对 `sha256` 与 `publish/veinsweep-0.6.8.hmod` 一致：
+   `sha256sum publish/veinsweep-0.6.8.hmod`（Windows：`Get-FileHash -Algorithm SHA256 ...`）。
 3. 确认 `versions[0]` 是最新版本（新记录在最上面）。
 
 ### 4.4 提 PR
 
 1. fork `horizon-rust/horizon-mods`，从 **upstream/main 新开分支**（不要直接改 fork 的 main，
    也不要复用已合并的 PR #1563）。
-2. 只更新 `mods/veinsweep.toml`：顶部新增 0.6.7 的 `[[versions]]`；图标未变，无需重传。
+2. 只更新 `mods/veinsweep.toml`：顶部新增 0.6.8 的 `[[versions]]`；图标未变，无需重传。
 3. PR 标题如 `Add VeinSweep`，并按仓库的 `.github/PULL_REQUEST_TEMPLATE.md` 勾选声明；
    描述里必须放第 4.2 步的 release 下载地址（`stage` 只从 PR 描述里读链接），并说明：
    - 这是原生 mod，源码仓库地址；
-   - 固定的 Nightly 2026-12-13 最新构建（`7ec3f5b`）与 mixins `e59da90`，仅在该构建验证；
+   - 固定的 Nightly 2026-12-20 最新构建（`c666da0`）与 mixins `e59da90`，仅在该构建验证；
    - 已在本地用 `native-build` 构建并实测；
    - 连锁由客户端按键触发，专用服务器上不生效；
    - 与已有 Veinminer / TreeFall 的差异（不限手持物、只在同种方块内扩散、黑名单命令、
@@ -185,7 +186,7 @@
 
 ## 6. 本 mod 的特定风险与说明义务
 
-1. **固定到单个 Nightly**：0.6.7 只对 `Nightly 2026-12-13（7ec3f5b）` +
+1. **固定到单个 Nightly**：0.6.8 只对 `Nightly 2026-12-20（c666da0）` +
    `Horizon Mixins e59da90` 构建与验证。换 Nightly 需要重新构建并发新版本；
    条目 changelog 与描述里已写明，避免玩家在其他构建上误装。
 2. **专用服务器上不生效**：连锁由客户端按住触发键发起；专用服务器没有客户端按键输入，
@@ -203,11 +204,11 @@
 
 ## 7. 本地安装与构建（速查）
 
-1. 准备构建：`horizon-launcher prepare --version nightly-2026-12-13-7ec3f5b`。
-2. 构建：`horizon-launcher native-build "<本仓库>\mod" --version nightly-2026-12-13-7ec3f5b --trust-native-code`
+1. 准备构建：`horizon-launcher prepare --version nightly-2026-12-20-c666da0`。
+2. 构建：`horizon-launcher native-build "<本仓库>\mod" --version nightly-2026-12-20-c666da0 --trust-native-code`
    （`native-build` 接收 **mod 文件夹**，不是实例目录）。
 3. 启动测试时不要显式传 `--version`，否则会覆盖实例已选的原生构建。
-4. 检查：游戏内 Mods 列表应出现 VeinSweep 0.6.7。
+4. 检查：游戏内 Mods 列表应出现 VeinSweep 0.6.8。
 
 ---
 
@@ -215,37 +216,37 @@
 
 - [x] 公开源码仓库已就绪，`source` 指向它，许可证与 `license` 一致，仓库内有 LICENSE
 - [x] `authors`、`owners`、`owner_ids` 已替换为真实值，且与提 PR 的账号对应
-- [x] `publish/veinsweep-0.6.7.hmod` 的 sha256 与条目一致
-      （`fd14eb7262366844427c4f22e534ccda128ef8a7f1881815b35784cf9f2068ac`）
-- [ ] 文件已上传到 GitHub Release `v0.6.7`，文件名未改
+- [x] `publish/veinsweep-0.6.8.hmod` 的 sha256 与条目一致
+      （`1085edd151c933936b3be3db557fd880d1339b657c19eed0efab304a809733fc`）
+- [ ] 文件已上传到 GitHub Release `v0.6.8`，文件名未改
 - [x] 图标为正方形 PNG、64–1024 px、≤256 KiB，已在 `icons/veinsweep.png`
 - [ ] 摘要 ≤160 字符、描述 50–10,000 字符、类别 1–3 个、标签 ≤10 个且小写
-- [ ] `[native]` 的 `horizon` / `mixins` 与实际构建一致（7ec3f5b… / e59da90…）
-- [ ] 0.6.7 的 `[[versions]]` 在条目顶部，`game = "26.3"`
+- [ ] `[native]` 的 `horizon` / `mixins` 与实际构建一致（c666da0… / e59da90…）
+- [ ] 0.6.8 的 `[[versions]]` 在条目顶部，`game = "26.3"`
 - [ ] 如有公钥：本版本已签名，`signature` 已填写
 - [ ] `cargo horizon-mod check` 由 PR 的 `stage`/`check` 工作流执行（0.6.6 已通过）
 
-## 9. 本地预检结果（2026-12-15，0.6.7）
+## 9. 本地预检结果（2026-12-21，0.6.8）
 
 | 命令 | 结果 |
 | --- | --- |
-| `python publish/pack.py` | `bundle check: OK`；40,145 字节，sha256 `fd14eb72…`，包内 9 个文件（含 `LICENSE` 与 `icon.png`） |
-| `horizon-launcher native-build "<仓库>\\mod" --version nightly-2026-12-13-7ec3f5b --trust-native-code` | 编译通过，产出 `native-7ec3f5b-8d90fc0cccf4`，实例已选用；清单记录 `veinsweep 0.6.7`、`horizon 7ec3f5b46…`、`horizon_mixins e59da90…` |
-| 官方 `cargo horizon-mod check` | 0.6.7 交由 PR 的 `stage`/`check` 工作流执行；0.6.6 已通过 |
+| `python publish/pack.py` | `bundle check: OK`；40,147 字节，sha256 `1085edd1…`，包内 9 个文件（含 `LICENSE` 与 `icon.png`） |
+| `horizon-launcher native-build "<仓库>\\mod" --version nightly-2026-12-20-c666da0 --trust-native-code` | 编译通过，产出 `native-c666da0-352f0f9f8952`，实例已选用；清单记录 `veinsweep 0.6.8`、`horizon c666da0c…`、`horizon_mixins e59da90…` |
+| 官方 `cargo horizon-mod check` | 0.6.8 交由 PR 的 `stage`/`check` 工作流执行；0.6.6 已通过 |
 
-## 10. 游戏内实测（0.6.7，`native-7ec3f5b-8d90fc0cccf4`）
+## 10. 游戏内实测（0.6.8，`native-c666da0-352f0f9f8952`）
 
 生存模式，默认设置（`limit = 32`，`keep = 0`，`enabled` 默认开），手持钻石镐按住
-左 Shift 并用左键挖方块；测试世界 `vs-test-066`：
+左 Shift 并用左键挖方块；测试世界 `vs-test-068`：
 
 | 场景 | 结果 |
 | --- | --- |
 | 不按触发键（单次挖掘） | 3×3×3 石方 27 → 26，只破坏手动那一块 |
-| 按住触发键 | 3×3×3 石方 27 → 0，一次连锁 27 块，未超出上限 32 |
+| 按住触发键 | 3×3×3 石方 27 → 1，一次连锁 26 块，未超出上限 32 |
 | 3×3×3 钻石矿 + 按住 | 27 → 0，整条矿脉带走（26 向连通） |
-| 7×7×1 石平台（49 块）+ 按住 | 49 → 19；共破坏 30 块，在上限 32 内，未挖穿整片 |
-| 黑名单含 `minecraft:stone` + 按住 | 27 → 25，仅连续手动挖掉 2 块，未发生连锁 |
-| 主手物品与稳定性 | 全程钻石镐，耐久正常扣除；无崩溃、无报错 |
+| 7×7×1 石平台（49 块）+ 按住 | 49 → 24；共破坏 25 块，在上限 32 内，未挖穿整片 |
+| 黑名单含 `minecraft:stone` + 按住 | 27 → 23，仅连续手动挖掉 4 块，未发生连锁 |
+| 主手物品与稳定性 | 全程钻石镐，耐久正常扣除；测试中角色意外跌落死亡一次（与 mod 无关，重生后继续）；无崩溃、无报错 |
 
 ## 11. 审查意见处理（0.6.2）
 

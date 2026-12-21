@@ -28,7 +28,7 @@ VeinSweep/
 │   └── .horizon/sdk/          # 固定构建的 SDK（不入库、不入包）
 ├── publish/
 │   ├── pack.py                # 生成 .hmod 并做结构校验
-│   ├── veinsweep-0.6.7.hmod   # 分发包（构建产物，不入库）
+│   ├── veinsweep-0.6.8.hmod   # 分发包（构建产物，不入库）
 │   ├── SUBMIT.md              # 上架说明：包格式、注册表、提交流程
 │   └── registry/              # 注册表条目与图标
 ├── README.md                  # 项目描述与玩家使用说明（英文，仓库默认）
@@ -40,8 +40,8 @@ VeinSweep/
 
 ## 2. 固定构建与版本维护
 
-固定构建：Horizon `7ec3f5b46c2cd06bff377e8080bffef3e7edff19`
-（Nightly 2026-12-13），horizon-mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`。
+固定构建：Horizon `c666da0ce8ba97d5542e9d321d40f9df10455e29`
+（Nightly 2026-12-20），horizon-mixins `e59da9094f0c2fdda6c627fe9eff22dec6a906f0`。
 
 发版时版本号与哈希分散在多处，必须同步：
 
@@ -56,7 +56,7 @@ VeinSweep/
 
 - 启动器每次构建会产出 `native-<commit>-<hash>` 目录；源码变化可能生成新 tag。
   tag 用于实测记录，不参与打包；提交与报告中写最终一次构建的 tag
-  （0.6.7 为 `native-7ec3f5b-8d90fc0cccf4`）。
+  （0.6.8 为 `native-c666da0-352f0f9f8952`）。
 - 升级固定构建：同时改 `horizon-mod.toml` 的 `[native] horizon` / `mixins`、
   `pack.py` 的 `HORIZON` / `MIXINS`，重新 `native-build` 并跑完整实测，
   然后发新版本；旧版本在新 Nightly 上会构建失败，属预期。
@@ -95,7 +95,7 @@ VeinSweep/
 
 ### 启动器界面
 
-1. 把 `publish/veinsweep-0.6.7.hmod`（或整个 `mod/` 文件夹）放进实例的
+1. 把 `publish/veinsweep-0.6.8.hmod`（或整个 `mod/` 文件夹）放进实例的
    `horizon-native-mods/`（游戏里 **选项 → 模组 → Open Mod Folder** 打开的就是这里）。
 2. 在启动器的 Mods 页把 VeinSweep 打开（等价于 `horizon-mods.txt` 里写
    `mod.veinsweep:true`）。
@@ -111,7 +111,7 @@ VeinSweep/
 # 指定实例与版本
 & "$env:LOCALAPPDATA\Programs\Horizon Launcher\horizon-launcher.exe" native-build `
     "e:\Project\Game\Minecraft\Horizon\VeinSweep\mod" `
-    --instance "My Instance" --version nightly-2026-12-13-7ec3f5b --trust-native-code
+    --instance "My Instance" --version nightly-2026-12-20-c666da0 --trust-native-code
 ```
 
 - `native-build` 需要先把该 Nightly 准备好（`horizon-launcher prepare --version ...`）。
@@ -140,8 +140,8 @@ python publish/pack.py
 输出会打印 `size`、`sha256`、`files` 与 `bundle check: OK`；把哈希同步到注册表条目、
 `SUBMIT.md` 和本文件（README 不再放发布信息）。
 
-当前分发包：`publish/veinsweep-0.6.7.hmod`，40145 字节，sha256
-`fd14eb7262366844427c4f22e534ccda128ef8a7f1881815b35784cf9f2068ac`，
+当前分发包：`publish/veinsweep-0.6.8.hmod`，40147 字节，sha256
+`1085edd151c933936b3be3db557fd880d1339b657c19eed0efab304a809733fc`，
 包内 9 个文件（含 `LICENSE` 与 `icon.png`）。
 
 ## 6. 校验与实测要求
@@ -209,4 +209,6 @@ python publish/pack.py
   不变；功能与设置不变，已在新构建上重新编译，并实测按住触发键连锁、松开只破
   一块、矿脉整条带走、普通方块上限 32、黑名单拦截。
 - 0.6.7 固定构建更新为 Nightly 2026-12-13（`7ec3f5b`），mixins `e59da90`
+  不变；功能与设置不变，已在新构建上重新编译并复测同一组行为。
+- 0.6.8 固定构建更新为 Nightly 2026-12-20（`c666da0`），mixins `e59da90`
   不变；功能与设置不变，已在新构建上重新编译并复测同一组行为。
