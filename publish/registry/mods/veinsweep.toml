@@ -22,6 +22,9 @@ VeinSweep is a chain-mining mod: hold the trigger key (sneak by default; rebinda
 - Blacklist: `/veinsweep blacklist add|remove|list|clear`, with tab completion and persistence across restarts. Changing it needs permission level 2; `list` is public.
 - Settings: master switch, maximum blocks (8–256), keep tool durability, and chaining in creative mode.
 - Chaining is client-triggered: it works in single player and in a LAN world you host. A dedicated server has no client key input, so chaining does not trigger there (the mod still loads).
+
+多人游戏提示：部分功能可能被服务器禁止或触发反作弊，使用前请查看服务器规则。
+Multiplayer warning: some features may be disallowed by servers or trigger anticheat systems. Check the server's rules before using this mod.
 """
 authors = ["ChangGengCN"]
 owners = ["ChangGengCN"]
