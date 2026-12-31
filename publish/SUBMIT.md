@@ -221,9 +221,9 @@
 - [x] `authors`、`owners`、`owner_ids` 已替换为真实值，且与提 PR 的账号对应
 - [x] `publish/veinsweep-0.6.10.hmod` 的 sha256 与条目一致
       （`897436b6581451cd9af70e1fbe50e282e91aab5e88e76ea422427ac988008fca`）
-- [ ] 文件已上传到 GitHub Release `v0.6.10`，文件名未改
+- [x] 文件已上传到 GitHub Release `v0.6.10`，文件名未改
 - [x] 图标为正方形 PNG、64–1024 px、≤256 KiB，已在 `icons/veinsweep.png`
-- [ ] 摘要 ≤160 字符、描述 50–10,000 字符、类别 1–3 个、标签 ≤10 个且小写
+- [x] 摘要 ≤160 字符、描述 50–10,000 字符、类别 1–3 个、标签 ≤10 个且小写
 - [x] `[native]` 的 `horizon` / `mixins` 与实际构建一致（66610a2… / 4b21053…）
 - [x] 0.6.10 的 `[[versions]]` 在条目顶部，`game = "26.4.1"`
 - [ ] 如有公钥：本版本已签名，`signature` 已填写
