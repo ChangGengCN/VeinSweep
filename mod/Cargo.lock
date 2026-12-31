@@ -336,7 +336,7 @@ dependencies = [
 
 [[package]]
 name = "veinsweep"
-version = "0.6.9"
+version = "0.6.10"
 dependencies = [
  "horizon-mod-api",
 ]

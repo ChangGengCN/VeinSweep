@@ -28,7 +28,7 @@ VeinSweep/
 │   └── .horizon/sdk/          # 固定构建的 SDK（不入库、不入包）
 ├── publish/
 │   ├── pack.py                # 生成 .hmod 并做结构校验
-│   ├── veinsweep-0.6.9.hmod   # 分发包（构建产物，不入库）
+│   ├── veinsweep-0.6.10.hmod  # 分发包（构建产物，不入库）
 │   ├── SUBMIT.md              # 上架说明：包格式、注册表、提交流程
 │   └── registry/              # 注册表条目与图标
 ├── README.md                  # 项目描述与玩家使用说明（英文，仓库默认）
@@ -40,8 +40,8 @@ VeinSweep/
 
 ## 2. 固定构建与版本维护
 
-固定构建：Horizon `0342a42bd8279d6d5ba4b06ef6f3271b797f5667`
-（Nightly 2026-12-25），horizon-mixins `4b21053b491513f3991272cca1898e39889de06c`。
+固定构建：Horizon `66610a21ef0f07dd79a9c333f58d96a10c3b4186`
+（Nightly 2026-12-30），horizon-mixins `4b21053b491513f3991272cca1898e39889de06c`。
 
 发版时版本号与哈希分散在多处，必须同步：
 
@@ -56,7 +56,7 @@ VeinSweep/
 
 - 启动器每次构建会产出 `native-<commit>-<hash>` 目录；源码变化可能生成新 tag。
   tag 用于实测记录，不参与打包；提交与报告中写最终一次构建的 tag
-  （0.6.9 为 `native-0342a42-2d81cd09e759`）。
+  （0.6.10 为 `native-66610a2-b7835cf46d89`）。
 - 升级固定构建：同时改 `horizon-mod.toml` 的 `[native] horizon` / `mixins`、
   `pack.py` 的 `HORIZON` / `MIXINS`，重新 `native-build` 并跑完整实测，
   然后发新版本；旧版本在新 Nightly 上会构建失败，属预期。
@@ -95,7 +95,7 @@ VeinSweep/
 
 ### 启动器界面
 
-1. 把 `publish/veinsweep-0.6.9.hmod`（或整个 `mod/` 文件夹）放进实例的
+1. 把 `publish/veinsweep-0.6.10.hmod`（或整个 `mod/` 文件夹）放进实例的
    `horizon-native-mods/`（游戏里 **选项 → 模组 → Open Mod Folder** 打开的就是这里）。
 2. 在启动器的 Mods 页把 VeinSweep 打开（等价于 `horizon-mods.txt` 里写
    `mod.veinsweep:true`）。
@@ -111,7 +111,7 @@ VeinSweep/
 # 指定实例与版本
 & "$env:LOCALAPPDATA\Programs\Horizon Launcher\horizon-launcher.exe" native-build `
     "e:\Project\Game\Minecraft\Horizon\VeinSweep\mod" `
-    --instance "My Instance" --version nightly-2026-12-25-0342a42 --trust-native-code
+    --instance "My Instance" --version nightly-2026-12-30-66610a2 --trust-native-code
 ```
 
 - `native-build` 需要先把该 Nightly 准备好（`horizon-launcher prepare --version ...`）。
@@ -140,8 +140,8 @@ python publish/pack.py
 输出会打印 `size`、`sha256`、`files` 与 `bundle check: OK`；把哈希同步到注册表条目、
 `SUBMIT.md` 和本文件（README 不再放发布信息）。
 
-当前分发包：`publish/veinsweep-0.6.9.hmod`，40155 字节，sha256
-`d363289b15efcd2300b05e21401ddaf32bc69182a03d5d27b95a8cbc905e25dc`，
+当前分发包：`publish/veinsweep-0.6.10.hmod`，40151 字节，sha256
+`897436b6581451cd9af70e1fbe50e282e91aab5e88e76ea422427ac988008fca`，
 包内 9 个文件（含 `LICENSE` 与 `icon.png`）。
 
 ## 6. 校验与实测要求
@@ -215,3 +215,5 @@ python publish/pack.py
 - 0.6.9 固定构建更新为 Nightly 2026-12-25（`0342a42`），mixins 升到
   `4b21053`，游戏版本变为 26.4.1；功能与设置不变，已在新构建上重新编译并
   复测同一组行为。
+- 0.6.10 固定构建更新为 Nightly 2026-12-30（`66610a2`），mixins 与游戏版本
+  未变；功能与设置不变，已在新构建上重新编译并复测同一组行为。

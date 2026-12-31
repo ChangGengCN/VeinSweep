@@ -5,7 +5,7 @@ horizon_mod_package::index::native::Bundle）的规则做结构校验。
 改动源码后运行它，然后把打印出的 sha256 更新到
 publish/registry/mods/veinsweep.toml 和 publish/SUBMIT.md。
 
-新版格式（Horizon Nightly 2026-12-25，0342a42）：
+新版格式（Horizon Nightly 2026-12-30，66610a2）：
 - 每个 mod 一个 .hmod（zip），根目录是 horizon-mod.toml；
 - 原生 mod 带 Cargo.toml、Cargo.lock 与 src/；
 - 可选 icon.png、assets/<id>/、data/<id>/；
@@ -21,13 +21,13 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MOD = ROOT / "mod"
-OUT = ROOT / "publish" / "veinsweep-0.6.9.hmod"
+OUT = ROOT / "publish" / "veinsweep-0.6.10.hmod"
 
 MOD_ID = "veinsweep"
-VERSION = "0.6.9"
+VERSION = "0.6.10"
 GAME = "26.4.1"
-# 开发与实测所用的 Horizon 提交（Nightly 2026-12-25，最新构建）。
-HORIZON = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+# 开发与实测所用的 Horizon 提交（Nightly 2026-12-30，最新构建）。
+HORIZON = "66610a21ef0f07dd79a9c333f58d96a10c3b4186"
 MIXINS = "4b21053b491513f3991272cca1898e39889de06c"
 
 # 根目录允许的固定文件；除此之外只允许 src/、assets/、data/ 下的文件。
